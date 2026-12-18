@@ -7,7 +7,7 @@ maintainers; users and contributors building locally should follow the README.
 
 The `Notarized release` workflow (`.github/workflows/release.yml`) runs on
 `vMAJOR.MINOR.PATCH` tag pushes (for example, `v1.1.0`). The tagged commit must
-be in `main`'s history. It runs tests, archives a universal app, signs with
+be in `main`'s history. It runs tests, archives an Apple Silicon app, signs with
 Developer ID, notarizes and staples both the app and DMG, and checks
 signatures, Gatekeeper, architectures, and bundle versions before publishing a
 GitHub Release.
@@ -51,7 +51,7 @@ git tag -a v1.1.0 -m "wADB 1.1.0"
 git push origin v1.1.0
 ```
 
-The download is `wADB-1.1.0-mac-universal.dmg`, with a `.sha256` checksum.
+The download is `wADB-1.1.0-mac-arm64.dmg`, with a `.sha256` checksum.
 Release logs are retained as Actions artifacts for 14 days, including Apple's
 submission IDs and available notarization logs. An unsuccessful or timed-out
 notarization stops publication. **A rerun does not overwrite an existing

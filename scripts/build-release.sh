@@ -77,7 +77,7 @@ xcodebuild archive -project wADB.xcodeproj -scheme wADB -configuration Release \
     DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Manual \
     'CODE_SIGN_IDENTITY=Developer ID Application' CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
     OTHER_CODE_SIGN_FLAGS="--timestamp --keychain $keychain" \
-    ENABLE_HARDENED_RUNTIME=YES ONLY_ACTIVE_ARCH=NO 'ARCHS=arm64 x86_64' \
+    ENABLE_HARDENED_RUNTIME=YES ONLY_ACTIVE_ARCH=NO ARCHS=arm64 \
     MARKETING_VERSION="$version" CURRENT_PROJECT_VERSION="$build_number" \
     2>&1 | tee "$output/logs/build.log"
 
@@ -87,7 +87,7 @@ app="$scratch/wADB.xcarchive/Products/Applications/wADB.app"
     || die 'Built release version does not match requested version'
 [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")" == "$build_number" ]] \
     || die 'Built build number does not match requested build number'
-lipo "$app/Contents/MacOS/wADB" -verify_arch arm64 x86_64
+test "$(lipo -archs "$app/Contents/MacOS/wADB")" = arm64
 codesign --verify --deep --strict --verbose=2 "$app"
 codesign -d --entitlements :- "$app" > "$output/logs/entitlements.plist" 2>/dev/null
 if /usr/libexec/PlistBuddy -c 'Print :com.apple.security.get-task-allow' \
@@ -121,7 +121,7 @@ spctl --assess --type execute --verbose=2 "$app"
 mkdir "$scratch/dmg"
 ditto "$app" "$scratch/dmg/wADB.app"
 ln -s /Applications "$scratch/dmg/Applications"
-dmg="$output/wADB-$version-mac-universal.dmg"
+dmg="$output/wADB-$version-mac-arm64.dmg"
 hdiutil create -volname wADB -srcfolder "$scratch/dmg" -format UDZO "$dmg"
 codesign --sign 'Developer ID Application' --keychain "$keychain" --timestamp "$dmg"
 notarize "$dmg" dmg
