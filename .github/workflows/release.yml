@@ -71,6 +71,6 @@ jobs:
           set -euo pipefail
           # Never overwrite an existing release or published asset on a rerun.
           gh release create "$RELEASE_TAG" \
-            "dist/v$VERSION-build-$BUILD_NUMBER/wADB-$VERSION-mac-universal.dmg" \
-            "dist/v$VERSION-build-$BUILD_NUMBER/wADB-$VERSION-mac-universal.dmg.sha256" \
+            "dist/v$VERSION-build-$BUILD_NUMBER/wADB-$VERSION-mac-arm64.dmg" \
+            "dist/v$VERSION-build-$BUILD_NUMBER/wADB-$VERSION-mac-arm64.dmg.sha256" \
             --verify-tag --generate-notes

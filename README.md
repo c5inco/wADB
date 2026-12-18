@@ -8,7 +8,7 @@ Pair once by scanning a QR code; ADB's native mDNS support (including ADB Wi-Fi 
 
 ## Requirements
 
-- macOS 14 or later
+- Apple Silicon Mac running macOS 14 or later (for the prebuilt release)
 - Android SDK Platform-Tools (`adb`); wADB uses your existing installation and does not install or replace it
 - Mac and phone on the same local Wi-Fi network (no remote relay)
 - **Wireless debugging** enabled in the phone's Developer options
